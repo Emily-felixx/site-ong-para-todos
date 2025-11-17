@@ -1,0 +1,391 @@
+/* -------------------------------------------------------------------------
+ * CONFIGURAÇÕES GLOBAIS E RESET
+ * ------------------------------------------------------------------------- */
+:root {
+    --color-primary: #4CAF50; /* Verde Principal */
+    --color-secondary: #FFC107; /* Amarelo Secundário */
+    --color-dark: #333;
+    --color-light: #f4f4f4;
+    --color-text: #555;
+    --color-white: #ffffff;
+    --spacing-unit: 1rem;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    background-color: var(--color-light);
+    color: var(--color-text);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-unit);
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+}
+
+/* -------------------------------------------------------------------------
+ * HEADER E NAVEGAÇÃO
+ * ------------------------------------------------------------------------- */
+.header {
+    background-color: var(--color-white);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    transition: color 0.3s;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.main-nav a {
+    display: block;
+    padding: 0.5rem 0.5rem;
+    color: var(--color-dark);
+    font-weight: 600;
+    transition: color 0.3s, border-bottom 0.3s;
+    border-bottom: 2px solid transparent; /* Para evitar CLS no hover/active */
+}
+
+.main-nav a:hover {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-secondary);
+}
+
+.main-nav a.active {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary) !important;
+}
+
+/* -------------------------------------------------------------------------
+ * DROPDOWN (COMO AJUDAR)
+ * ------------------------------------------------------------------------- */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--color-white);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 0.5rem;
+    min-width: 200px;
+    z-index: 10;
+    padding: 0.5rem 0;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu li {
+    margin: 0;
+}
+
+.dropdown-menu a {
+    padding: 0.75rem 1rem;
+    font-weight: 500;
+    color: var(--color-dark);
+    border-bottom: none;
+}
+
+.dropdown-menu a:hover {
+    background-color: var(--color-light);
+    color: var(--color-primary);
+    border-bottom: none;
+}
+
+.dropdown-menu a.active {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-weight: 600;
+}
+
+/* -------------------------------------------------------------------------
+ * CONTEÚDO PRINCIPAL
+ * ------------------------------------------------------------------------- */
+.main-content {
+    padding: 2rem var(--spacing-unit);
+    min-height: calc(100vh - 120px); /* Garante que o conteúdo ocupe a altura mínima */
+}
+
+.page-title {
+    font-size: 2.5rem;
+    color: var(--color-dark);
+    margin-bottom: 1.5rem;
+    border-bottom: 3px solid var(--color-secondary);
+    padding-bottom: 0.5rem;
+}
+
+.card {
+    background-color: var(--color-white);
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+/* Layout de Projetos (Grid) */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.project-card h3 {
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+.project-card .button {
+    margin-top: 1rem;
+}
+
+/* -------------------------------------------------------------------------
+ * ESTILOS DE FORMULÁRIO (Cadastro)
+ * ------------------------------------------------------------------------- */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--color-dark);
+}
+
+input[type="text"], 
+input[type="email"], 
+input[type="tel"],
+input[type="number"],
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-white);
+    background-color: var(--color-primary);
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.button:hover {
+    background-color: #43A047;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.button:disabled {
+    background-color: #A5D6A7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Mensagens de Feedback */
+.feedback-message {
+    display: none;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+}
+
+.feedback-message.success {
+    background-color: #D4EDDA;
+    color: #155724;
+    border: 1px solid #C3E6CB;
+}
+
+.feedback-message.error {
+    background-color: #F8D7DA;
+    color: #721C24;
+    border: 1px solid #F5C6CB;
+}
+
+/* -------------------------------------------------------------------------
+ * FOOTER
+ * ------------------------------------------------------------------------- */
+.footer {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+}
+
+.footer p {
+    margin: 0;
+}
+
+/* -------------------------------------------------------------------------
+ * ERRO 404
+ * ------------------------------------------------------------------------- */
+.error-page {
+    text-align: center;
+    padding: 4rem 0;
+}
+
+.error-page h2 {
+    font-size: 4rem;
+    color: #E57373;
+    margin-bottom: 1rem;
+}
+
+/* -------------------------------------------------------------------------
+ * RESPONSIVIDADE (MOBILE FIRST)
+ * ------------------------------------------------------------------------- */
+
+/* Ocultar botão de toggle por padrão no desktop */
+.menu-toggle {
+    display: none;
+}
+
+/* MOBILE: Configurações de navegação em telas pequenas */
+@media (max-width: 768px) {
+    
+    .header-content {
+        /* Permite que o logo e o botão de toggle fiquem visíveis */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    /* Mostrar o botão de toggle no mobile */
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        width: 30px;
+        height: 25px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+    }
+
+    .menu-toggle .bar {
+        width: 100%;
+        height: 3px;
+        background-color: var(--color-dark);
+        border-radius: 10px;
+        transition: all 0.3s linear;
+    }
+
+    /* Esconder o menu principal por padrão */
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 60px; /* Abaixo do header */
+        left: 0;
+        width: 100%;
+        background-color: var(--color-white);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        padding-bottom: 1rem;
+        transition: transform 0.3s ease-in-out;
+        transform: translateY(-100%);
+    }
+
+    /* Mostrar o menu quando a classe 'open' for aplicada (pelo main.js) */
+    .main-nav.open {
+        display: block;
+        transform: translateY(0);
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        text-align: center;
+        gap: 0;
+    }
+
+    .main-nav li {
+        border-bottom: 1px solid var(--color-light);
+    }
+
+    .main-nav a {
+        padding: 1rem 0;
+        width: 100%;
+    }
+
+    /* Dropdown no mobile */
+    .dropdown:hover .dropdown-menu {
+        display: none; /* Desativa hover no mobile */
+    }
+
+    .dropdown-menu {
+        position: static; /* Ocupa o fluxo do documento no mobile */
+        box-shadow: none;
+        border-radius: 0;
+        min-width: unset;
+        background-color: var(--color-light);
+        padding: 0;
+    }
+    
+    .dropdown-menu a {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .page-title {
+        font-size: 1.8rem;
+    }
+}

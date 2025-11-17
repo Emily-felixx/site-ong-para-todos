@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajuda Comunidade - Início</title>
+    <!-- Tailwind CSS (para utilitários e base) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome (para ícones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Variáveis de Cores (Paleta de cores moderna e acolhedora) */
+        :root {
+            --color-primary: #3498db; /* Azul Brilhante */
+            --color-secondary: #2ecc71; /* Verde Esperança */
+            --color-text: #2c3e50; /* Azul Escuro (Texto) */
+            --color-background: #ecf0f1; /* Cinza Claro Suave */
+            --color-card: #ffffff; /* Branco Puro */
+            --color-error: #e74c3c; /* Vermelho Erro */
+        }
+
+        /* Estilos Globais e Reset Simples */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* ------------------- HEADER E NAVEGAÇÃO ------------------- */
+        header {
+            background-color: var(--color-card);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+        
+        /* Links de Navegação */
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .main-nav a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            transition: color 0.3s, border-bottom 0.3s;
+            border-bottom: 2px solid transparent; /* Para evitar CLS */
+        }
+
+        .main-nav a:hover, .main-nav a.active {
+            color: var(--color-primary);
+            border-bottom: 2px solid var(--color-primary);
+        }
+
+        /* Menu Toggle (Mobile) */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-text);
+        }
+        
+        /* ------------------- BOTÕES E CTAs ------------------- */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.1s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-card);
+            border: 1px solid var(--color-primary);
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: var(--color-secondary);
+            color: var(--color-card);
+            border: 1px solid var(--color-secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #27ae60;
+            transform: translateY(-1px);
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap; /* Responsividade */
+        }
+        
+        /* ------------------- SEÇÕES GERAIS ------------------- */
+        section {
+            padding: 4rem 0;
+        }
+        
+        h1, h2, h3 {
+            color: var(--color-text);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            border-bottom: 3px solid var(--color-primary);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            margin-bottom: 2rem;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background-color: var(--color-card);
+            padding: 6rem 0;
+            text-align: center;
+            border-radius: 0 0 1rem 1rem;
+            box-shadow: 0 8px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .hero-section h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-primary);
+        }
+        
+        .hero-section p {
+            font-size: 1.25rem;
+            color: var(--color-text);
+        }
+
+        /* About Section (Estatísticas) */
+        .about-section {
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .stat-item {
+            background-color: var(--color-card);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--color-secondary);
+            margin: 0;
+        }
+        
+        .stat-item p {
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Why Us Section */
+        .why-us-section {
+            background-color: #f8f9fa; /* Ligeiramente mais escuro */
+            text-align: center;
+            border-radius: 1rem;
+            margin: 2rem auto;
+            max-width: 1000px;
+        }
+        
+        .why-us-section ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .why-us-section li {
+            font-size: 1.1rem;
+            font-weight: 500;
+            background-color: var(--color-card);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            text-align: left;
+            border-left: 5px solid var(--color-secondary);
+        }
+
+        .why-us-section li i {
+            color: var(--color-secondary);
+            margin-right: 1rem;
+        }
+
+        /* ------------------- FORMULÁRIOS ------------------- */
+        .form-section {
+            background-color: var(--color-card);
+            padding: 3rem 0;
+            border-radius: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .form-section h2 {
+            text-align: center;
+            border-bottom: none;
+            margin-bottom: 0.5rem;
+        }
+
+        .responsive-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            padding: 2rem;
+        }
+
+        .form-group {
+            flex: 1 1 calc(50% - 1.5rem); /* Dois campos por linha */
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group.full-width {
+            flex: 1 1 100%;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        select,
+        textarea {
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+            outline: none;
+        }
+        
+        textarea {
+            resize: vertical;
+        }
+        
+        .small-text {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            text-align: center;
+            flex: 1 1 100%;
+            margin-top: 1rem;
+        }
+
+        /* Mensagens de Feedback e Erro */
+        .feedback-message {
+            flex: 1 1 100%;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-align: center;
+            display: none; /* Controlado via JS */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .feedback-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .error-message {
+            font-size: 0.8rem;
+            color: var(--color-error);
+            margin-top: 0.25rem;
+        }
+
+        /* ------------------- ESTILOS DO ADMIN (NOVO) ------------------- */
+        .admin-section {
+            background-color: var(--color-card);
+            padding: 3rem 0;
+            border-radius: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 1200px;
+            margin: 2rem auto;
+        }
+
+        .admin-dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .data-block {
+            background-color: #f4f6f8;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        
+        .data-block h3 {
+            font-size: 1.5rem;
+            border-bottom: 2px solid #bdc3c7;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+
+        .data-list-container {
+            max-height: 400px;
+            overflow-y: auto;
+            background-color: var(--color-card);
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+            border: 1px solid #ecf0f1;
+        }
+
+        .data-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .data-item {
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s;
+            border-left: 5px solid;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        
+        .data-item:nth-child(even) {
+            background-color: #f7f9fb;
+        }
+
+        .data-item:hover {
+            background-color: #e8ecf1;
+        }
+        
+        .voluntario-item {
+            border-left-color: var(--color-primary);
+        }
+        
+        .doador-item {
+            border-left-color: var(--color-secondary);
+        }
+        
+        .item-header strong {
+            font-size: 1.1rem;
+            margin-right: 0.5rem;
+        }
+        
+        .item-body p {
+            margin: 0.2rem 0;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .message-preview {
+            font-style: italic;
+            color: #95a5a6;
+        }
+        
+        .no-data {
+            text-align: center;
+            padding: 1.5rem;
+            color: #7f8c8d;
+        }
+        
+        .loading-indicator {
+            text-align: center;
+            padding: 1rem;
+            color: var(--color-primary);
+            font-weight: 500;
+        }
+
+        .user-info-box {
+            margin-top: 2rem;
+            padding: 1rem;
+            border: 1px dashed #bdc3c7;
+            border-radius: 0.5rem;
+            background-color: #fcfcfc;
+            font-size: 0.9rem;
+        }
+
+        .user-info-box code {
+            background-color: #eee;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .user-id-tag {
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            color: #95a5a6;
+            word-break: break-all;
+        }
+
+        .warning-text {
+            color: var(--color-error);
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+
+        /* ------------------- RESPONSIVIDADE (Mobile First) ------------------- */
+        @media (max-width: 768px) {
+            
+            /* Navbar Mobile */
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: 60px; /* Altura do header */
+                left: 0;
+                right: 0;
+                background-color: var(--color-card);
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                padding: 1rem 0;
+                transform: translateY(-100%);
+                transition: transform 0.3s ease-out;
+            }
+
+            .main-nav.open {
+                display: block;
+                transform: translateY(0);
+            }
+            
+            .main-nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .main-nav a {
+                display: block;
+                padding: 0.75rem 0;
+                border-bottom: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+            
+            /* Hero Mobile */
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-section p {
+                font-size: 1rem;
+            }
+            
+            .cta-buttons {
+                justify-content: center;
+            }
+
+            /* Formulários Mobile */
+            .form-group {
+                flex: 1 1 100%; /* Uma coluna no mobile */
+            }
+            
+            .admin-dashboard {
+                grid-template-columns: 1fr; /* Uma coluna no admin */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <a href="#home" class="logo">AJUDA COMUNIDADE</a>
+            
+            <button class="menu-toggle" aria-controls="main-nav" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="main-nav" id="main-nav">
+                <ul>
+                    <li><a href="#home" class="active">Início</a></li>
+                    <li><a href="#voluntario">Voluntariado</a></li>
+                    <li><a href="#doador">Apoio/Doação</a></li>
+                    <li><a href="#admin">Admin DB</a></li> <!-- NOVO LINK: Rota para o Painel de Administração -->
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- O conteúdo da SPA será injetado aqui -->
+    <main id="app">
+        <!-- Conteúdo inicial será carregado pelo router.js -->
+    </main>
+
+    <!-- ----------------------- SCRIPTS MODULES ----------------------- -->
+    <!-- Módulo de Lógica Principal e Firestore (Voluntários/Doadores) -->
+    <script type="module" src="js/main.js"></script>
+
+    <!-- Módulo de Lógica Específica do Painel de Administração (NECESSÁRIO PARA admin.js) -->
+    <script type="module" src="js/admin.js"></script>
+    
+    <!-- Módulo de Roteamento (DEVE SER O ÚLTIMO A SER IMPORTADO) -->
+    <script type="module" src="js/router.js"></script>
+    
+</body>
+</html>
